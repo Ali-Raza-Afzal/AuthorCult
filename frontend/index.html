@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuthorCult — Personal Author &amp; Manuscript Studio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/editor.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Persistent Desktop Sidebar -->
+        <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+            <div class="brand-header">
+                <h1 class="brand-title">AuthorCult</h1>
+                <div class="brand-subtitle">Private Manuscript Studio</div>
+            </div>
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <button class="nav-link active" data-view="dashboard">Dashboard</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-view="novels">My Novels</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-view="ideas">Idea Vault</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-view="editor">Writing Workspace</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-view="backup">Backup &amp; Export</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" data-view="settings">Settings</button>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <div>Localhost Storage Only</div>
+                <div>C++11 Linked Lists: SLL · DLL · CLL</div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="main-area">
+            <header class="top-bar">
+                <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
+                <form id="global-search-form" class="global-search-wrap">
+                    <input type="search" id="global-search-input" class="global-search-input"
+                           placeholder="Search novels, chapters, manuscript prose, ideas, tags..."
+                           aria-label="Global Search">
+                    <button type="submit" class="btn btn-primary btn-sm">Search</button>
+                </form>
+                <div style="font-size: 0.82rem; color: var(--text-muted);" id="topbar-context-label">
+                    Studio Ready
+                </div>
+            </header>
+
+            <main id="page-content" class="page-content">
+                <!-- Dynamic views rendered by JS modules -->
+            </main>
+        </div>
+    </div>
+
+    <!-- Reusable Modal Dialog -->
+    <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modal-title">Dialog</h3>
+                <button id="modal-close-btn" class="btn btn-sm" aria-label="Close">&times;</button>
+            </div>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Dedicated Print Container for Browser Save-as-PDF Export -->
+    <div id="print-container"></div>
+
+    <!-- Local Vendored Libraries (Zero CDN) -->
+    <script src="vendor/zip_docx.js"></script>
+    <script src="vendor/simple_pdf_reader.js"></script>
+
+    <!-- AuthorCult Modular Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/novels.js"></script>
+    <script src="js/chapters.js"></script>
+    <script src="js/ideas.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/export.js"></script>
+    <script src="js/backup.js"></script>
+</body>
+</html>

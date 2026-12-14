@@ -1,0 +1,268 @@
+/* Page-Based Manuscript Editor & Print Stylesheet */
+.editor-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.editor-header-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--border-thin);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+}
+
+.editor-chapter-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.save-status {
+    font-size: 0.84rem;
+    color: var(--text-chocolate);
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-parchment);
+    border: 1px solid var(--border-delicate);
+}
+
+.save-status.saving {
+    color: #6B4C12;
+    border-color: var(--accent-gold);
+}
+
+.save-status.error {
+    color: #8B1E24;
+    border-color: #D8B4B6;
+}
+
+/* Rich Text Formatting Toolbar */
+.editor-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 14px;
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--border-thin);
+    border-radius: var(--radius-md);
+    position: sticky;
+    top: 61px;
+    z-index: 25;
+}
+
+.tb-btn {
+    padding: 5px 9px;
+    border: 1px solid var(--border-thin);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-parchment);
+    color: var(--text-espresso);
+    font-size: 0.84rem;
+    cursor: pointer;
+    min-width: 30px;
+}
+
+.tb-btn:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--accent-gold);
+}
+
+.tb-select {
+    padding: 4px 6px;
+    border: 1px solid var(--border-thin);
+    border-radius: var(--radius-sm);
+    background-color: #FFFFFF;
+    color: var(--text-espresso);
+    font-size: 0.84rem;
+}
+
+.tb-sep {
+    width: 1px;
+    height: 22px;
+    background-color: var(--border-thin);
+    margin: 0 4px;
+}
+
+.tb-color-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.78rem;
+    color: var(--text-chocolate);
+    padding: 2px 6px;
+    border: 1px solid var(--border-thin);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-parchment);
+}
+
+.tb-color-label input[type="color"] {
+    width: 20px;
+    height: 20px;
+    border: none;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* Workspace Layout: Page Canvas + Collapsible Page Settings Drawer */
+.editor-workspace-grid {
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    gap: 18px;
+    align-items: start;
+}
+
+.paper-desk {
+    background-color: #E3DAC8;
+    border: 1px solid var(--border-thin);
+    border-radius: var(--radius-md);
+    padding: 28px 20px;
+    overflow-x: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Simulated Physical Book / Word Document Page */
+.manuscript-page {
+    background-color: #FFFDF8;
+    color: #2C1E16;
+    box-shadow: 0 4px 18px rgba(44, 30, 22, 0.14);
+    border: 1px solid #D2C7B4;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    /* Subtle visual page-boundary guide every page height */
+    background-image: linear-gradient(to bottom, transparent calc(100% - 1px), rgba(166, 124, 55, 0.25) 100%);
+}
+
+.page-header-preview,
+.page-footer-preview {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-family: var(--font-serif);
+    padding: 8px 0;
+    min-height: 28px;
+    border-bottom: 1px dotted #E6DEC8;
+    margin-bottom: 12px;
+}
+
+.page-footer-preview {
+    border-bottom: none;
+    border-top: 1px dotted #E6DEC8;
+    margin-bottom: 0;
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.manuscript-editable {
+    flex: 1;
+    outline: none;
+    min-height: 520px;
+    line-height: 1.7;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.manuscript-editable p {
+    margin: 0 0 0.85em;
+}
+
+.manuscript-editable h1,
+.manuscript-editable h2,
+.manuscript-editable h3 {
+    margin: 0.8em 0 0.4em;
+}
+
+/* Explicit Page Break Marker */
+.page-break {
+    border-top: 2px dashed var(--accent-gold);
+    color: var(--accent-gold);
+    text-align: center;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 0;
+    margin: 18px 0;
+    user-select: none;
+    page-break-after: always;
+    break-after: page;
+}
+
+.page-settings-panel {
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--border-thin);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    position: sticky;
+    top: 120px;
+}
+
+.page-settings-panel h3 {
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-delicate);
+}
+
+.settings-row {
+    margin-bottom: 10px;
+}
+
+.settings-row label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-chocolate);
+    margin-bottom: 3px;
+}
+
+.margins-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+/* Print / Save-as-PDF Stylesheet */
+#print-container {
+    display: none;
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #print-container, #print-container * {
+        visibility: visible;
+    }
+    #print-container {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #FFFFFF;
+        color: #1A1A1A;
+    }
+    .print-chapter-break {
+        page-break-before: always;
+        break-before: page;
+    }
+    .page-break {
+        border: none !important;
+        color: transparent !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        page-break-after: always !important;
+        break-after: page !important;
+    }
+}
